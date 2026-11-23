@@ -12,6 +12,8 @@ public interface ItemRepository extends JpaRepository<Item, Long> {
 
     boolean existsBySku(String sku);
 
+    boolean existsByCategoryId(Long categoryId);
+
     List<Item> findByCategoryId(Long categoryId);
 
     @Query("SELECT i FROM Item i WHERE i.quantityOnHand <= i.reorderThreshold")

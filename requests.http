@@ -1,0 +1,38 @@
+### List categories
+GET http://localhost:8080/api/categories
+
+### Get one
+GET http://localhost:8080/api/categories/1
+
+### Create (expect 201)
+POST http://localhost:8080/api/categories
+Content-Type: application/json
+
+{ "name": "Kitchen" }
+
+### Duplicate name (expect 409)
+POST http://localhost:8080/api/categories
+Content-Type: application/json
+
+{ "name": "Kitchen" }
+
+### Blank name (expect 400)
+POST http://localhost:8080/api/categories
+Content-Type: application/json
+
+{ "name": "   " }
+
+### Rename (expect 200)
+PUT http://localhost:8080/api/categories/3
+Content-Type: application/json
+
+{ "name": "Kitchen supplies" }
+
+### Not found (expect 404)
+GET http://localhost:8080/api/categories/999
+
+### Delete a category that has items (expect 409)
+DELETE http://localhost:8080/api/categories/1
+
+### Delete an empty category (expect 204)
+DELETE http://localhost:8080/api/categories/3
