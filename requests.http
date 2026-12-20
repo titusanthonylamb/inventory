@@ -36,3 +36,60 @@ DELETE http://localhost:8080/api/categories/1
 
 ### Delete an empty category (expect 204)
 DELETE http://localhost:8080/api/categories/3
+
+### List items
+GET http://localhost:8080/api/items
+
+### Filter by category
+GET http://localhost:8080/api/items?categoryId=1
+
+### Low stock (expect Paper towels)
+GET http://localhost:8080/api/items/low-stock
+
+### Create item (expect 201, sku uppercased)
+POST http://localhost:8080/api/items
+Content-Type: application/json
+
+{ "name": "Trash bags", "sku": "cln-002", "unit": "boxes", "reorderThreshold": 3, "categoryId": 1 }
+
+### Duplicate SKU (expect 409)
+POST http://localhost:8080/api/items
+Content-Type: application/json
+
+{ "name": "Other bags", "sku": "CLN-002", "unit": "boxes", "reorderThreshold": 3, "categoryId": 1 }
+
+### Bad category (expect 404)
+POST http://localhost:8080/api/items
+Content-Type: application/json
+
+{ "name": "Mop", "sku": "CLN-003", "unit": "each", "reorderThreshold": 1, "categoryId": 999 }
+
+### Receive stock (expect 201, quantityChange 20)
+POST http://localhost:8080/api/items/1/movements
+Content-Type: application/json
+
+{ "type": "RECEIVED", "quantity": 20, "note": "Weekly delivery" }
+
+### Use stock (expect 201, quantityChange -5)
+POST http://localhost:8080/api/items/1/movements
+Content-Type: application/json
+
+{ "type": "USED", "quantity": 5, "note": "Cleaning crew" }
+
+### Use too much (expect 400)
+POST http://localhost:8080/api/items/1/movements
+Content-Type: application/json
+
+{ "type": "USED", "quantity": 9999 }
+
+### Check gloves: should be 12 + 20 - 5 = 27
+GET http://localhost:8080/api/items/1
+
+### History (newest first)
+GET http://localhost:8080/api/items/1/movements
+
+### Delete item with history (expect 409)
+DELETE http://localhost:8080/api/items/1
+
+### Delete new item with no history (expect 204)
+DELETE http://localhost:8080/api/items/3

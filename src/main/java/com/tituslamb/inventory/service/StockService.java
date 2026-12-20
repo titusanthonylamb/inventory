@@ -5,6 +5,7 @@ import com.tituslamb.inventory.model.*;
 import com.tituslamb.inventory.repository.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import java.util.List;
 
 @Service
 public class StockService {
@@ -39,5 +40,13 @@ public class StockService {
     private int requirePositive(int quantity) {
         if (quantity <= 0) throw new IllegalArgumentException("Quantity must be greater than 0");
         return quantity;
+    }
+
+    @Transactional(readOnly = true)
+    public List<StockMovement> history(Long itemId) {
+        if (!items.existsById(itemId)) {
+            throw new NotFoundException("Item " + itemId + " not found");
+        }
+        return movements.findByItemIdOrderByCreatedAtDesc(itemId);
     }
 }
