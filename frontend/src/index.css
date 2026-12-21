@@ -109,3 +109,28 @@ input, select, textarea {
 }
 .empty { color: var(--muted); padding: 12px 0; }
 .hidden { display: none; }
+
+form .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 14px; }
+form label { font-size: 0.9rem; font-weight: 600; }
+form .hint { font-size: 0.8rem; color: var(--muted); }
+.field-error { color: var(--danger); font-size: 0.85rem; }
+input.invalid, select.invalid { border-color: var(--danger); }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.actions { display: flex; gap: 10px; margin-top: 8px; }
+
+.detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media (max-width: 760px) {
+  .detail-grid, .form-row { grid-template-columns: 1fr; }
+}
+
+.info-list { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; margin: 0; }
+.info-list dt { color: var(--muted); }
+.info-list dd { margin: 0; font-weight: 500; }
+
+.big-qty { font-size: 2.2rem; font-weight: 700; margin: 4px 0 12px; }
+
+.change.pos { color: var(--ok); font-weight: 600; }
+.change.neg { color: var(--danger); font-weight: 600; }
+
+button:disabled, .btn:disabled { opacity: 0.6; cursor: not-allowed; }
