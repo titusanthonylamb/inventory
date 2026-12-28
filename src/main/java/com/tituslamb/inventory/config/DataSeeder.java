@@ -5,8 +5,10 @@ import com.tituslamb.inventory.repository.*;
 import com.tituslamb.inventory.service.StockService;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
+import org.springframework.context.annotation.Profile;
 
 @Component
+@Profile("!test")   // don't run when the "test" profile is active
 public class DataSeeder implements CommandLineRunner {
 
     private final CategoryRepository categories;
