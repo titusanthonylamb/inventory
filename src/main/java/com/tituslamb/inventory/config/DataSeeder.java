@@ -26,6 +26,10 @@ public class DataSeeder implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
+        if (categories.count() > 0) {
+            return;   // already has data, don't seed again
+        }
+
         Category cleaning = categories.save(new Category("Cleaning supplies"));
         Category paper = categories.save(new Category("Paper goods"));
 
@@ -34,16 +38,5 @@ public class DataSeeder implements CommandLineRunner {
 
         stock.recordMovement(gloves.getId(), MovementType.RECEIVED, 12, "Initial stock");
         stock.recordMovement(towels.getId(), MovementType.RECEIVED, 8, "Initial stock");
-
-        // Try to break the rules on purpose
-        try {
-            stock.recordMovement(towels.getId(), MovementType.USED, 100, "Way too many");
-        } catch (IllegalArgumentException e) {
-            System.out.println("=== Blocked: " + e.getMessage());
-        }
-
-        System.out.println("=== Movements recorded: " + movements.count());
-        System.out.println("=== Low stock: " +
-            items.findLowStock().stream().map(Item::getName).toList());
     }
 }
