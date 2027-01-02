@@ -33,3 +33,5 @@ build/
 .vscode/
 
 run-prod.ps1
+
+src/main/resources/static/
